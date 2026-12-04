@@ -96,6 +96,18 @@ figcaption .meta{color:var(--red)}
 .chips{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .chips i{font-style:normal;font-family:var(--mono);font-size:12px;border:1px solid var(--rule);padding:2px 8px;border-radius:99px}
 
+/* 05 open-source projects */
+.feature{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;align-items:start;border-top:1px solid var(--rule);padding-top:24px}
+.feature .frame{aspect-ratio:9/16;background:#0a0a0b}
+.feature img{height:100%;object-fit:cover}
+.feature h3{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin-top:6px}
+.feature p{color:var(--muted);max-width:62ch;margin:14px 0 0}
+.facts{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;border-block:1px solid var(--rule);padding-block:14px}
+.facts b{display:block;font-family:var(--display);font-size:1.7rem;line-height:1.1}
+.facts span{font-size:.85rem;color:var(--muted)}
+.feature .chips{margin-top:16px}
+.feature .links{margin-top:20px}
+
 .tools{margin-top:40px;font-family:var(--mono);font-size:13px;color:var(--muted);line-height:2}
 .tools b{color:var(--ink);font-weight:500}
 footer{margin-top:64px;border-top:2px solid var(--ink);padding-block:22px 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -108,7 +120,9 @@ footer a:hover{color:var(--red)}
   .quotes figure:nth-child(even){margin-top:0}
   .films .v{grid-column:span 6}.films .h{grid-column:span 12}
   .bento .w4,.bento .w2,.bento .w3{grid-column:span 3}
-  .who,.head,.it{grid-template-columns:minmax(0,1fr)}
+  .who,.head,.it,.feature{grid-template-columns:minmax(0,1fr)}
+  .feature figure{max-width:300px}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:520px){
   .quotes{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -135,6 +149,7 @@ footer a:hover{color:var(--red)}
       <a href="#phim"><span>02</span>Phim Kinh Thánh</a>
       <a href="#nhan-vat"><span>03</span>Nhân vật &amp; minh họa</a>
       <a href="#it-mic"><span>04</span>IT ở MIC</a>
+      <a href="#du-an"><span>05</span>Dự án mã nguồn mở</a>
     </nav>
   </header>
 
@@ -164,7 +179,6 @@ footer a:hover{color:var(--red)}
         <figure class="v"><div class="frame"><img src="img/f-loinoi.jpg" alt="Người phụ nữ ngồi khóc bên cửa" loading="lazy" width="900" height="1600"></div><figcaption><span class="meta">Anidoodle · 0:48</span><b>Lời nói &amp; nước mắt</b><span>Một câu nói vô tình và những gì nó để lại.</span></figcaption></figure>
         <figure class="v white"><div class="frame"><img src="img/f-chienlac.jpg" alt="Người chăn chiên bỏ 99 con đi tìm 1 con" loading="lazy" width="1000" height="1778"></div><figcaption><span class="meta">Dụ ngôn · Vẽ nét</span><b>99 con chiên lạc</b><span>Bỏ 99, tìm 1?</span></figcaption></figure>
         <figure class="v"><div class="frame"><img src="img/f-youcat8.jpg" alt="Trẻ em ngồi nghe Lời Chúa trong nhà thờ" loading="lazy" width="900" height="506"></div><figcaption><span class="meta">YOUCAT · Câu 8 · 1:53</span><b>Lời Chúa trong phụng vụ</b><span>Khung ngang, bản có logo kênh.</span></figcaption></figure>
-        <figure class="v"><a href="video/cicada-reel.mp4" target="_blank" rel="noopener"><div class="frame"><img src="img/f-cicada.jpg" alt="Màn hình đen chữ cam: 10/10 câu dịch đúng" loading="lazy" width="900" height="1600"></div></a><figcaption><span class="meta">Tech reel · HyperFrames · 0:56</span><b>Tự build Cicada</b><span>Phiên dịch họp Việt ⇄ Anh từ mã nguồn mở. <a href="https://github.com/mitutransg/cicada-reel" target="_blank" rel="noopener">Mã nguồn ↗</a></span></figcaption></figure>
         <figure class="h"><div class="frame"><img src="img/f-youcat13.jpg" alt="Trái tim cắt giấy giữa hoa" loading="lazy" width="900" height="506"></div><figcaption><span class="meta">YOUCAT for Kids · Câu 1–3 · 1:48</span><b>Vì sao Chúa dựng nên con?</b><span>Loạt giáo lý phong cách cắt giấy, mỗi tập một vài câu hỏi.</span></figcaption></figure>
       </div>
     </section>
@@ -198,6 +212,29 @@ footer a:hover{color:var(--red)}
         <article class="proj"><span class="n">E</span><h3>Trình chiếu quản trị nhân sự</h3><p>Bài thuyết trình dựng bằng code, có chuyển động và bấm chuyển trang, xuất kèm bản PowerPoint.</p><div class="chips"><i>Remotion</i><i>React</i><i>PPTX</i></div></article>
         <article class="proj"><span class="n">F</span><h3>Sơ đồ quy trình nghiệp vụ</h3><p>Từ văn bản quy trình, tự vẽ sơ đồ luồng công việc theo phòng ban để đưa vào tài liệu hướng dẫn.</p><div class="chips"><i>Diagram</i><i>Claude Code</i></div></article>
       </div>
+    </section>
+
+    <section id="du-an" aria-labelledby="h-oss">
+      <div class="head">
+        <h2 id="h-oss">Dự án mã nguồn mở</h2>
+        <p>Lấy công cụ mã nguồn mở về, tự build, sửa cho hợp tiếng Việt, thử thật, rồi kể lại bằng một video ngắn. Mã nguồn và cách dựng video đều công khai.</p>
+      </div>
+      <article class="feature">
+        <figure><a href="video/cicada-reel.mp4" target="_blank" rel="noopener" aria-label="Xem video Tự build Cicada"><div class="frame"><img src="img/f-cicada.jpg" alt="Màn hình đen chữ cam: 10/10 câu dịch đúng, biên bản tiếng Việt" loading="lazy" width="900" height="1600"></div></a></figure>
+        <div>
+          <span class="meta">Windows · Android · .NET 10 · 12/2026</span>
+          <h3>Cicada — phiên dịch cuộc họp Việt ⇄ Anh</h3>
+          <p>Build ứng dụng phụ đề và dịch đồng thời <a href="https://github.com/wquguru/cicada" target="_blank" rel="noopener">wquguru/cicada</a> từ mã nguồn trên Windows và Android, thêm tiếng Việt vào danh sách ngôn ngữ, dùng giọng đọc tiếng Việt của Windows, rồi thử trong một cuộc họp giả hai giọng Anh, một giọng Việt. Cuối buổi ứng dụng tự viết biên bản tiếng Việt.</p>
+          <ul class="facts">
+            <li><b>223/223</b><span>bài test qua</span></li>
+            <li><b>10/10</b><span>câu dịch đúng</span></li>
+            <li><b>2</b><span>người nói tự tách</span></li>
+            <li><b>90 MB</b><span>một file exe</span></li>
+          </ul>
+          <div class="chips"><i>C# / .NET 10</i><i>Kotlin / Android</i><i>HyperFrames</i><i>VoiceStudio</i><i>Whisper</i></div>
+          <div class="links"><a href="video/cicada-reel.mp4" target="_blank" rel="noopener">Xem video 0:56 ↗</a><a href="https://github.com/mitutransg/cicada-reel" target="_blank" rel="noopener">Mã nguồn video ↗</a><a href="https://github.com/wquguru/cicada" target="_blank" rel="noopener">Cicada gốc ↗</a></div>
+        </div>
+      </article>
     </section>
 
     <p class="tools"><span class="label">Bộ đồ nghề</span><br><b>Hình &amp; video:</b> ComfyUI · Gemini · Google Flow · Real-ESRGAN &nbsp;/&nbsp; <b>Dựng:</b> Remotion · HyperFrames · ffmpeg &nbsp;/&nbsp; <b>Code:</b> Python · JavaScript · Claude Code</p>
